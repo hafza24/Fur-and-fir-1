@@ -1,0 +1,134 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-heading: 'Space Grotesk', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+
+    /* Light mode - warm, readable, high contrast */
+    --background: 30 25% 97%;
+    --foreground: 240 15% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 240 15% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 15% 15%;
+
+    --primary: 340 75% 50%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 270 45% 92%;
+    --secondary-foreground: 270 40% 25%;
+
+    --muted: 30 20% 92%;
+    --muted-foreground: 240 8% 42%;
+
+    --accent: 200 65% 88%;
+    --accent-foreground: 200 50% 20%;
+
+    --destructive: 0 72% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 30 15% 85%;
+    --input: 30 15% 85%;
+    --ring: 340 75% 50%;
+
+    --radius: 1rem;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+
+    /* Custom tokens */
+    --gradient-light: linear-gradient(135deg, hsl(340 75% 92%), hsl(270 45% 92%), hsl(200 65% 92%));
+    --gradient-hero: linear-gradient(135deg, hsl(340 75% 50%), hsl(270 60% 48%));
+    --shadow-soft: 0 4px 24px -4px hsl(340 75% 50% / 0.2);
+    --shadow-card: 0 2px 12px -2px hsl(0 0% 0% / 0.08);
+
+    /* Dark mode neon tokens */
+    --neon-pink: 330 100% 65%;
+    --neon-cyan: 180 100% 60%;
+    --neon-purple: 270 100% 70%;
+  }
+
+  .dark-mode {
+    --background: 240 15% 8%;
+    --foreground: 0 0% 93%;
+
+    --card: 240 15% 12%;
+    --card-foreground: 0 0% 93%;
+
+    --popover: 240 15% 12%;
+    --popover-foreground: 0 0% 93%;
+
+    --primary: 330 100% 65%;
+    --primary-foreground: 240 15% 8%;
+
+    --secondary: 270 80% 65%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 240 15% 16%;
+    --muted-foreground: 240 5% 55%;
+
+    --accent: 180 100% 60%;
+    --accent-foreground: 240 15% 8%;
+
+    --destructive: 0 70% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 240 15% 20%;
+    --input: 240 15% 20%;
+    --ring: 330 100% 65%;
+
+    --gradient-light: linear-gradient(135deg, hsl(330 100% 65% / 0.1), hsl(270 100% 70% / 0.1));
+    --gradient-hero: linear-gradient(135deg, hsl(330 100% 65%), hsl(270 100% 70%));
+    --shadow-soft: 0 4px 24px -4px hsl(330 100% 65% / 0.3);
+    --shadow-card: 0 2px 12px -2px hsl(330 100% 65% / 0.1);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+  }
+}
+
+@layer utilities {
+  .gradient-light {
+    background: var(--gradient-light);
+  }
+  .gradient-hero {
+    background: var(--gradient-hero);
+  }
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+  .neon-glow {
+    box-shadow: 0 0 20px hsl(var(--primary) / 0.4), 0 0 60px hsl(var(--primary) / 0.15);
+  }
+  .text-glow {
+    text-shadow: 0 0 20px hsl(var(--primary) / 0.5);
+  }
+}
